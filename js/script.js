@@ -1,17 +1,29 @@
 const btn = document.getElementById("btnTinh");
 const result = document.getElementById("result");
+const canchi = document.getElementById("canchi");
+const tuvi = document.getElementById("tuvi");
 const img = document.getElementById("animalImg");
 
 btn.addEventListener("click", function () {
-    const year = document.getElementById("year").value;
+    const year = parseInt(document.getElementById("year").value);
 
-    if (year === "") {
-        result.innerText = "⚠️ Vui lòng nhập năm sinh";
+    if (!year || year < 1900 || year > 2100) {
+        result.innerText = "⚠️ Vui lòng nhập năm sinh hợp lệ";
+        canchi.innerText = "";
+        tuvi.innerText = "";
         img.style.display = "none";
         return;
     }
 
-    const conGiap = [
+    // 10 Thiên Can
+    const thienCan = [
+        "Canh", "Tân", "Nhâm", "Quý",
+        "Giáp", "Ất", "Bính", "Đinh",
+        "Mậu", "Kỷ"
+    ];
+
+    // 12 Địa Chi + hình
+    const diaChi = [
         { name: "Thân 🐵", img: "https://i.imgur.com/8Q1ZQZg.png" },
         { name: "Dậu 🐔", img: "https://i.imgur.com/YqZ5FjZ.png" },
         { name: "Tuất 🐶", img: "https://i.imgur.com/2WZtOD6.png" },
@@ -26,10 +38,30 @@ btn.addEventListener("click", function () {
         { name: "Mùi 🐑", img: "https://i.imgur.com/aQZQZQZ.png" }
     ];
 
-    const index = year % 12;
-    const animal = conGiap[index];
+    // Tử vi ngắn cho từng con giáp
+    const tuViData = [
+        "Thông minh, nhanh nhẹn, dễ thích nghi.",
+        "Chăm chỉ, cẩn thận, sống nguyên tắc.",
+        "Mạnh mẽ, quyết đoán, có tố chất lãnh đạo.",
+        "Khéo léo, tinh tế, sống tình cảm.",
+        "Nhiệt huyết, tự tin, nhiều tham vọng.",
+        "Bí ẩn, sâu sắc, trực giác mạnh.",
+        "Năng động, yêu tự do, ghét gò bó.",
+        "Hiền lành, nhân hậu, được nhiều người quý.",
+        "Thông minh, sáng tạo, có số làm lớn.",
+        "Khôn ngoan, linh hoạt, giao tiếp tốt.",
+        "Trung thành, sống vì gia đình.",
+        "Nhẹ nhàng, nhân ái, thích sự yên bình."
+    ];
 
-    result.innerText = "Bạn tuổi: " + animal.name;
-    img.src = animal.img;
+    const can = thienCan[year % 10];
+    const chiIndex = year % 12;
+    const chi = diaChi[chiIndex];
+
+    result.innerText = "Con giáp: " + chi.name;
+    canchi.innerText = "Can Chi: " + can + " " + chi.name.split(" ")[0];
+    tuvi.innerText = "🔮 Tử vi: " + tuViData[chiIndex];
+
+    img.src = chi.img;
     img.style.display = "block";
 });
